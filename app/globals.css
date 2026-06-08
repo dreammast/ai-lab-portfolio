@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --cyan: #0284c7;
+  --violet: #7c3aed;
+  --mint: #059669;
+  --muted: #64748b;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 17% 6%, rgba(2, 132, 199, 0.07), transparent 26rem),
+    radial-gradient(circle at 85% 12%, rgba(124, 58, 237, 0.06), transparent 27rem),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 48%, #f1f5f9 100%);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(2, 132, 199, 0.18);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lab-grid {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.glass-panel {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.88)),
+    rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.holo-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, rgba(2, 132, 199, 0.55), rgba(124, 58, 237, 0.12), rgba(5, 150, 105, 0.4));
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.data-line {
+  position: absolute;
+  height: 1px;
+  width: 180px;
+  background: linear-gradient(90deg, transparent, rgba(2, 132, 199, 0.55), transparent);
+  filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.25));
+}
+
+.terminal-caret::after {
+  content: "_";
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--mint);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .lab-grid {
+    background-size: 42px 42px;
+  }
+
+  .desktop-effects {
+    display: none;
+  }
+}
+
+.jarvis-hex-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 50 L28 66 L0 50 L0 16 Z' fill='none' stroke='rgba(2,132,199,0.07)' stroke-width='1'/%3E%3Cpath d='M28 34 L56 50 L56 84 L28 100 L0 84 L0 50 Z' fill='none' stroke='rgba(2,132,199,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+  mask-image: radial-gradient(circle at center, black 20%, transparent 78%);
+}
+
+.jarvis-scanline {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(2, 132, 199, 0.025) 2px,
+    rgba(2, 132, 199, 0.025) 4px
+  );
+  pointer-events: none;
+}
+
+.jarvis-ring {
+  animation: jarvis-spin 14s linear infinite;
+}
+
+.jarvis-ring-reverse {
+  animation: jarvis-spin-reverse 22s linear infinite;
+}
+
+.jarvis-ring-slow {
+  animation: jarvis-spin 32s linear infinite;
+}
+
+.jarvis-radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 280deg,
+    rgba(2, 132, 199, 0.1) 310deg,
+    rgba(5, 150, 105, 0.18) 340deg,
+    transparent 360deg
+  );
+  animation: jarvis-spin 3.6s linear infinite;
+}
+
+.jarvis-core-pulse {
+  animation: jarvis-core-pulse 2.4s ease-in-out infinite;
+}
+
+.jarvis-pulse-ring {
+  animation: jarvis-pulse-ring 2.8s ease-in-out infinite;
+}
+
+.jarvis-status-pulse {
+  animation: jarvis-status-pulse 1.2s ease-in-out infinite;
+}
+
+.jarvis-progress-glow {
+  box-shadow: 0 0 14px rgba(2, 132, 199, 0.35);
+}
+
+@keyframes jarvis-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvis-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes jarvis-core-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes jarvis-pulse-ring {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes jarvis-status-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    box-shadow: 0 0 0 rgba(2, 132, 199, 0);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(2, 132, 199, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
